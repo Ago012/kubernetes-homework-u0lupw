@@ -280,7 +280,7 @@ Akár egy `python-backend` pod, akár az `nginx-frontend` pod manuális törlés
 
 ### Magyarázatok (7.3-as fejezet)
 
-- **Mi a Deployment szerepe?** A állapotmentes (stateless) Podok kívánt állapotát (image, replikaszám, probe-ok, konfiguráció) kezeli deklaratív módon, létrehozza és felügyeli a `ReplicaSet`-eket, valamint levezényli a leállásmentes rolling update-eket és visszagörgetéseket (rollback).
+- **Mi a Deployment szerepe?** Az állapotmentes (stateless) Podok kívánt állapotát (image, replikaszám, probe-ok, konfiguráció) kezeli deklaratív módon, létrehozza és felügyeli a `ReplicaSet`-eket, valamint levezényli a leállásmentes rolling update-eket és visszagörgetéseket (rollback).
 - **Mi a ReplicaSet szerepe?** Folyamatosan ellenőrzi, hogy a label-szelektorának megfelelő futó Podok tényleges száma megegyezik-e a kívánt értékkel: hiba vagy törlés esetén új Podot indít, visszaskálázáskor pedig leállítja a feleslegeseket.
 - **Mi a Service szerepe?** Stabil virtuális IP-címet (`ClusterIP`) és DNS-nevet (`python-backend`) biztosít, és automatikusan elosztja a forgalmat a szelektorának megfelelő, egészséges (`Ready`) Podok között — így a kliensek függetlenek a Podok ideiglenes IP-címeitől.
 - **Miért nem töri el véglegesen az alkalmazást egy Pod törlése?** Mert a `ReplicaSet` azonnal észleli, hogy a futó Podok száma a kívánt érték alá csökkent, és elindít egy pótló Podot, miközben a `Service` kiveszi a leálló Podot az endpointok közül, a forgalmat a többi egészséges Podra irányítja, és az új Podot csak akkor veszi fel, ha átment a readiness probe-on.
