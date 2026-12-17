@@ -502,12 +502,53 @@ python-backend-f8ff5c7c8   0         0         0       4m58s
 
 1 chart(s) linted, 0 chart(s) failed
 
+=== helm template webapp ./helm/u0lupwhw --namespace u0lupw (kivonat) ===
+kind: ConfigMap
+  name: load-generator-config
+  namespace: u0lupw
+kind: ConfigMap
+  name: nginx-config
+  namespace: u0lupw
+kind: Service
+  name: nginx-frontend
+  namespace: u0lupw
+kind: Service
+  name: python-backend
+  namespace: u0lupw
+kind: Deployment
+  name: python-load-generator
+  namespace: u0lupw
+kind: Deployment
+  name: nginx-frontend
+  namespace: u0lupw
+kind: Deployment
+  name: python-backend
+  namespace: u0lupw
+kind: HorizontalPodAutoscaler
+  name: python-hpa
+  namespace: u0lupw
+
 === ./deploy.sh (Install) ===
 Release "webapp" does not exist. Installing it now.
 NAME: webapp
+LAST DEPLOYED: Thu Dec 17 23:32:44 2026
 NAMESPACE: u0lupw
 STATUS: deployed
 REVISION: 1
+
+=== helm list / helm status / helm get values (9.5 D) ===
+NAME  	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART         	APP VERSION
+webapp	u0lupw   	1       	2026-12-17 23:32:44.361322628 +0100 CET	deployed	u0lupwhw-1.0.0	1.0
+
+NAME: webapp
+LAST DEPLOYED: Thu Dec 17 23:32:44 2026
+NAMESPACE: u0lupw
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+
+USER-SUPPLIED VALUES:
+null
 
 === ./deploy.sh (Upgrade after requestInterval: 1 -> 4) ===
 Release "webapp" has been upgraded. Happy Helming!
