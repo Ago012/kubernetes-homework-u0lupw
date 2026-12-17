@@ -1,0 +1,71 @@
+python:
+  image:
+    repository: ago012/python-homework
+    tag: "1.0"
+    pullPolicy: Always
+  replicas: 2
+  containerPort: 5000
+  service:
+    type: ClusterIP
+    port: 8085
+    targetPort: 5000
+  probes:
+    path: /health
+    readiness:
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 3
+    liveness:
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 3
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+nginx:
+  image:
+    repository: nginx
+    tag: "1.27-alpine"
+    pullPolicy: IfNotPresent
+  replicas: 1
+  containerPort: 80
+  service:
+    type: NodePort
+    port: 80
+    targetPort: 80
+    nodePort: 31742
+  proxyReadTimeout: "30s"
+  pageTitle: "Kubernetes Homework — Two-Tier Web Application"
+  pageSubtitle: "Nginx Frontend → Python Backend | Namespace: u0lupw"
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+
+loadGenerator:
+  replicas: 1
+  config:
+    backendUrl: "http://python-backend:8085"
+    requestInterval: 1
+    computeDuration: 5
+    concurrentRequests: 3
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"

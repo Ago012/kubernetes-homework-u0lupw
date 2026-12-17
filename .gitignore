@@ -1,0 +1,19 @@
+# Private keys and credentials
+kulcs.pem
+*.pem
+*.key
+
+# Assignment specification PDF
+AjanlottJegy.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
