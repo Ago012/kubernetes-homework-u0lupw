@@ -111,6 +111,11 @@ kubernetes-homework-u0lupw/
 │           ├── nginx-configmap.yaml
 │           ├── load-generator-deployment.yaml
 │           └── load-generator-configmap.yaml
+├── screenshots/
+│   ├── getMessage.png
+│   ├── getBackendInfo.png
+│   ├── runCompute.png
+│   └── checkHealth.png
 ├── deploy.sh
 ├── .gitignore
 └── README.md
@@ -336,6 +341,16 @@ Running `helm uninstall webapp -n u0lupw` removes **all 8 Helm-managed resources
 | 14 | Deploy using Helm | Passed — `./deploy.sh` installed all 8 resources (`REVISION: 1`) |
 | 15 | Upgrade using Helm | Passed — `values.yaml` change upgraded to `REVISION: 2` |
 | 16 | Uninstall using Helm | Passed — resources removed, namespace kept, reinstalled cleanly |
+
+### Frontend Screenshots
+
+| `/api/message` | `/api/info` |
+|---|---|
+| ![Get Message](screenshots/getMessage.png) | ![Get Backend Info](screenshots/getBackendInfo.png) |
+
+| `/api/compute` | `/health` |
+|---|---|
+| ![Run Compute](screenshots/runCompute.png) | ![Health Check](screenshots/checkHealth.png) |
 
 ### Terminal Outputs
 
