@@ -532,4 +532,4 @@ u0lupw   Active   31s
 
 ## 11. AI használati nyilatkozat
 
-A dokumentáció szövegének megfogalmazásához, finomításához és strukturálásához a Gemini Neon modellt használtam segítségül az elkészült megoldás és a teszteredmények alapján.
+A dokumentáció szövegének megfogalmazásához, finomításához és strukturálásához a Gemini Neon modellt használtam, az elkészült megoldás és a teszteredmények alapján.
